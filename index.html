@@ -1,0 +1,2242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Khanh - Farewell Dinner (Private Invitation)</title>
+
+  <!-- Optional: elegant type. Remove for fully offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#fbf7f2;
+      --bg1:#f5efe6;
+      --card:#ffffffcc;
+      --ink:#141210;
+      --muted:#4a4540;
+      --muted2:#6b625a;
+      --line:#e7dfd5;
+      --gold:#b08d57;
+      --gold2:#d7c19a;
+      --shadow: 0 22px 60px rgba(20,18,16,.18);
+      --radius: 22px;
+      --danger:#8a2e2e;
+      --ok:#1f6d3a;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, #ffffff 0%, transparent 60%),
+        radial-gradient(900px 700px at 80% 20%, #fff 0%, transparent 55%),
+        linear-gradient(140deg, var(--bg0), var(--bg1));
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing:.1px;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0,0,0,.012) 0px,
+          rgba(0,0,0,.012) 1px,
+          transparent 2px,
+          transparent 4px
+        );
+      opacity:.35;
+      mix-blend-mode:multiply;
+    }
+
+    .wrap{ min-height:100%; display:grid; place-items:center; padding:40px 18px; }
+
+    .card{
+      width:min(1020px, 100%);
+      background:var(--card);
+      backdrop-filter: blur(10px);
+      border:1px solid rgba(176,141,87,.22);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* Subtle “paper depth” vignette (luxury feel) */
+    .card::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      border-radius: var(--radius);
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.35),
+        inset 0 22px 50px rgba(20,18,16,.06),
+        inset 0 -18px 40px rgba(20,18,16,.05);
+      opacity:.65;
+    }
+
+    .topline{
+      height:10px;
+      background: linear-gradient(90deg, transparent, rgba(176,141,87,.35), transparent);
+      border-bottom:1px solid rgba(176,141,87,.22);
+      position:relative;
+      z-index:1;
+    }
+
+    /* Micro-reveal overlay */
+    .revealOverlay{
+      position:absolute;
+      inset:0;
+      z-index:30;
+      pointer-events:none;
+      opacity:0;
+      transition: opacity .22s ease;
+      background:
+        radial-gradient(900px 520px at 50% 25%,
+          rgba(255,255,255,.85),
+          rgba(255,255,255,.18),
+          rgba(255,255,255,0));
+    }
+    .revealOverlay::after{
+      content:"";
+      position:absolute;
+      inset:-60%;
+      background: conic-gradient(
+        from 180deg,
+        rgba(255,255,255,0),
+        rgba(255,255,255,.22),
+        rgba(255,255,255,0)
+      );
+      transform: translateX(-24%) rotate(10deg);
+      opacity:.32;
+    }
+    .revealOverlay.show{ opacity:1; }
+
+    .inner{
+      padding:34px 28px 30px;
+      position:relative;
+      z-index:2; /* above card vignette */
+    }
+    @media (min-width: 720px){ .inner{ padding:44px 56px 44px; } }
+
+    .brand{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .monogram{
+      width:46px;height:46px;
+      border-radius:16px;
+      border:1px solid rgba(176,141,87,.35);
+      display:grid;place-items:center;
+      background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(245,239,230,.6));
+      position:relative;
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+    .monogram::after{
+      content:"";
+      position:absolute; inset:-20px;
+      background: radial-gradient(circle at 30% 30%, rgba(176,141,87,.18), transparent 55%);
+      transform: rotate(12deg);
+    }
+    .monogram span{
+      font-family: "Cormorant Garamond", serif;
+      font-weight:600;
+      letter-spacing:.08em;
+      position:relative;
+      color: rgba(20,18,16,.9);
+    }
+
+    .meta{ text-align:right; line-height:1.15; }
+    .meta .tag{
+      font-size:12px;
+      letter-spacing:.26em;
+      text-transform:uppercase;
+      color:rgba(74,69,64,.75);
+    }
+    .meta .city{
+      margin-top:6px;
+      font-size:13px;
+      color:rgba(74,69,64,.75);
+    }
+
+    .crumbs{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:10px;
+      flex-wrap:wrap;
+      user-select:none;
+      margin-top:10px;
+    }
+    .crumb{
+      font-size:11px;
+      letter-spacing:.26em;
+      text-transform:uppercase;
+      color: rgba(74,69,64,.62);
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(231,223,213,.9);
+      background: rgba(255,255,255,.55);
+      white-space:nowrap;
+    }
+    .crumb.active{
+      color: rgba(20,18,16,.92);
+      border-color: rgba(176,141,87,.45);
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(215,193,154,.40));
+    }
+
+    .modeHeader{
+      margin: 10px 0 18px;
+      display:grid;
+      gap:10px;
+    }
+    .modeHeader .kicker{
+      font-size:12px;
+      letter-spacing:.32em;
+      text-transform:uppercase;
+      color: rgba(176,141,87,.92);
+    }
+    .modeHeader .rule{
+      height:1px;
+      background: linear-gradient(90deg, rgba(176,141,87,.35), rgba(176,141,87,.10), transparent);
+      width: min(560px, 100%);
+    }
+
+    .title{
+      font-family: "Cormorant Garamond", serif;
+      font-weight:600;
+      font-size: clamp(34px, 4.6vw, 54px);
+      margin:8px 0 8px;
+      letter-spacing:.02em;
+    }
+    .subtitle{
+      max-width:62ch;
+      color:var(--muted);
+      line-height:1.6;
+      margin:0 0 18px;
+      font-size:15px;
+    }
+
+    .divider{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin:22px 0;
+      color:rgba(176,141,87,.7);
+      user-select:none;
+    }
+    .divider::before,.divider::after{
+      content:"";
+      height:1px;
+      flex:1;
+      background: linear-gradient(90deg, transparent, rgba(176,141,87,.35), transparent);
+    }
+    .divider span{
+      font-size:12px;
+      letter-spacing:.28em;
+      text-transform:uppercase;
+    }
+
+    .screen{ display:none; animation: fadeUp .5s ease both; }
+    .screen.active{ display:block; }
+    @keyframes fadeUp{
+      from{opacity:0; transform: translateY(10px);}
+      to{opacity:1; transform: translateY(0);}
+    }
+
+    /* Controls */
+    .btn{
+      height:46px;
+      padding:0 18px;
+      border-radius:999px;
+      border:1px solid rgba(176,141,87,.45);
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(245,239,230,.7));
+      color: rgba(20,18,16,.92);
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      font-size:12px;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease, opacity .12s ease;
+      box-shadow: 0 16px 34px rgba(20,18,16,.10);
+      white-space:nowrap;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      text-decoration:none;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0px); box-shadow: 0 10px 22px rgba(20,18,16,.10); }
+    .btn.primary{
+      border-color: rgba(176,141,87,.8);
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(215,193,154,.55));
+    }
+    .btn.ghost{
+      background: rgba(255,255,255,.55);
+      box-shadow:none;
+    }
+    .btn.small{ height:40px; padding:0 14px; font-size:11px; }
+    .btn.danger{
+      border-color: rgba(138,46,46,.25);
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(138,46,46,.06));
+      box-shadow: 0 14px 30px rgba(20,18,16,.08);
+    }
+    .btn:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      transform:none;
+      box-shadow: 0 10px 22px rgba(20,18,16,.06);
+    }
+
+    /* Tactile hover halo (subtle, “expensive materials” vibe) */
+    .btn:hover{
+      box-shadow:
+        0 18px 40px rgba(20,18,16,.10),
+        0 0 0 4px rgba(176,141,87,.07);
+    }
+
+    .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+
+    .linkish{
+      border:none;
+      background:transparent;
+      padding:0;
+      cursor:pointer;
+      color: rgba(176,141,87,.95);
+      font-size:12px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      text-decoration: underline;
+      text-decoration-color: rgba(176,141,87,.35);
+      text-underline-offset: 3px;
+    }
+    .linkish:hover{ text-decoration-color: rgba(176,141,87,.75); }
+
+    /* PIN */
+    .pinBlock{ display:grid; gap:12px; max-width:520px; }
+    .pinLabel{
+      font-size:12px;
+      letter-spacing:.26em;
+      text-transform:uppercase;
+      color:rgba(74,69,64,.8);
+    }
+    .pinRow{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .digit{
+      width:54px; height:58px;
+      border-radius:16px;
+      border:1px solid rgba(176,141,87,.32);
+      background: rgba(255,255,255,.9);
+      text-align:center;
+      font-size:22px;
+      font-weight:500;
+      color:var(--ink);
+      outline:none;
+      box-shadow: 0 10px 24px rgba(20,18,16,.08);
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    .digit:focus{
+      border-color: rgba(176,141,87,.7);
+      box-shadow: 0 16px 34px rgba(20,18,16,.10);
+      transform: translateY(-1px);
+    }
+
+    .hint{
+      font-size:13px;
+      color: rgba(74,69,64,.78);
+      line-height:1.55;
+      margin: 2px 0 0;
+    }
+
+    .error{
+      display:none;
+      margin-top:8px;
+      font-size:13px;
+      color:var(--danger);
+      background: rgba(138,46,46,.08);
+      border:1px solid rgba(138,46,46,.18);
+      padding:10px 12px;
+      border-radius:14px;
+    }
+    .error.show{ display:block; }
+
+    .foot{
+      margin-top:16px;
+      font-size:12px;
+      color: rgba(74,69,64,.7);
+      line-height:1.6;
+    }
+
+    .sr{
+      position:absolute!important;
+      width:1px;height:1px;
+      padding:0;margin:-1px;
+      overflow:hidden;clip:rect(0,0,0,0);
+      white-space:nowrap;border:0;
+    }
+
+    /* Welcome buffer */
+    .welcomeBox{
+      display:grid;
+      gap:14px;
+      padding:18px 0 8px;
+      max-width:560px;
+    }
+    .welcomeName{
+      font-family:"Cormorant Garamond", serif;
+      font-weight:600;
+      font-size: clamp(30px, 4vw, 44px);
+      margin:0;
+      letter-spacing:.02em;
+    }
+    .welcomeLine{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(176,141,87,.55), transparent);
+      width: min(420px, 100%);
+    }
+    .welcomeSub{
+      margin:0;
+      color: rgba(74,69,64,.84);
+      line-height:1.65;
+      font-size:15px;
+    }
+    .spark{
+      display:flex; align-items:center; gap:10px;
+      color: rgba(176,141,87,.8);
+      font-size:12px;
+      letter-spacing:.28em;
+      text-transform:uppercase;
+      user-select:none;
+    }
+    .dotPulse{
+      width:6px;height:6px;border-radius:999px;
+      background: rgba(176,141,87,.85);
+      box-shadow: 0 0 0 rgba(176,141,87,.55);
+      animation: pulse 1.2s ease infinite;
+    }
+    .dotPulse:nth-child(2){ animation-delay:.12s; opacity:.7 }
+    .dotPulse:nth-child(3){ animation-delay:.24s; opacity:.5 }
+    @keyframes pulse{
+      0%{ transform: scale(1); box-shadow: 0 0 0 0 rgba(176,141,87,.35); }
+      70%{ transform: scale(1.25); box-shadow: 0 0 0 12px rgba(176,141,87,0); }
+      100%{ transform: scale(1); box-shadow: 0 0 0 0 rgba(176,141,87,0); }
+    }
+
+    /* Invitation panel */
+    .panel{
+      border:1px solid rgba(176,141,87,.20);
+      background: rgba(255,255,255,.78);
+      border-radius: 20px;
+      padding:18px 18px;
+      position:relative;
+      overflow:hidden;
+      isolation: isolate;
+    }
+    @media (min-width: 720px){ .panel{ padding:22px 22px; } }
+
+    .panel::after{
+  content:"K";
+  position:absolute;
+  right:18px;
+  bottom:10px;
+  font-family:"Cormorant Garamond", serif;
+  font-weight:600;
+  font-size:120px;
+  color: rgba(176,141,87,.10);
+  pointer-events:none;
+  transform: rotate(-8deg);
+}
+
+
+    .hello{
+      font-family:"Cormorant Garamond", serif;
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight:600;
+      margin: 0 0 8px;
+      letter-spacing:.02em;
+    }
+    .lede{
+      margin:0;
+      color: rgba(74,69,64,.86);
+      line-height:1.7;
+      font-size:15px;
+    }
+
+    .noteCard{
+      margin-top:14px;
+      border:1px solid rgba(176,141,87,.18);
+      background: rgba(255,255,255,.6);
+      border-radius:18px;
+      padding:14px 14px;
+    }
+    .noteCard .label{
+      font-size:12px;
+      letter-spacing:.30em;
+      text-transform:uppercase;
+      color: rgba(176,141,87,.92);
+      margin-bottom:8px;
+    }
+    .noteCard p{
+      margin:0;
+      font-family:"Cormorant Garamond", serif;
+      font-size:20px;
+      font-weight:600;
+      letter-spacing:.01em;
+      color: rgba(20,18,16,.96);
+      line-height:1.35;
+    }
+
+    .detailRow{ display:grid; gap:12px; margin-top:16px; }
+    .detail{
+      display:flex; gap:12px; align-items:flex-start;
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid rgba(231,223,213,.9);
+      background: rgba(255,255,255,.65);
+    }
+    .ico{
+      width:34px;height:34px;
+      border-radius:14px;
+      display:grid;place-items:center;
+      border:1px solid rgba(176,141,87,.25);
+      background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(245,239,230,.65));
+      flex: 0 0 auto;
+    }
+    .detail b{
+      display:block;
+      font-size:12px;
+      letter-spacing:.26em;
+      text-transform:uppercase;
+      color: rgba(74,69,64,.78);
+      margin-bottom:5px;
+    }
+    .detail span{
+      display:block;
+      font-size:14px;
+      color: rgba(20,18,16,.92);
+      line-height:1.35;
+    }
+    .detail small{
+      display:block;
+      margin-top:6px;
+      font-size:12px;
+      color: rgba(74,69,64,.72);
+      line-height:1.45;
+    }
+
+    /* Address link styling (replaces Copy/Details buttons) */
+    .addrLink{
+      display:block;
+      margin-top:2px;
+      text-decoration:none;
+      color: rgba(20,18,16,.92);
+    }
+    .addrLink:hover #addrText{
+      text-decoration: underline;
+      text-decoration-color: rgba(176,141,87,.35);
+      text-underline-offset: 3px;
+    }
+
+    .rsvpBox{
+      margin-top:14px;
+      border-top:1px solid rgba(231,223,213,.9);
+      padding-top:14px;
+    }
+    .rsvpQ{
+      font-size:12px;
+      letter-spacing:.30em;
+      text-transform:uppercase;
+      color: rgba(74,69,64,.78);
+      margin:0 0 10px;
+    }
+    .rsvpRow{ display:flex; gap:10px; flex-wrap:wrap; }
+    .rsvpResult{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px solid rgba(231,223,213,.9);
+      background: rgba(255,255,255,.65);
+      color: rgba(74,69,64,.88);
+      line-height:1.55;
+      font-size:13px;
+      display:none;
+    }
+    .rsvpResult.show{ display:block; }
+    .rsvpResult.ok{
+      border-color: rgba(31,109,58,.18);
+      background: rgba(31,109,58,.06);
+      color: rgba(20,18,16,.92);
+    }
+    .rsvpResult.no{
+      border-color: rgba(138,46,46,.18);
+      background: rgba(138,46,46,.06);
+      color: rgba(20,18,16,.92);
+    }
+
+    .rsvpActions{
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:stretch;
+    }
+    .rsvpActions .btn{
+      flex: 1 1 240px;
+      white-space: normal;
+      text-align:center;
+    }
+    @media (max-width: 520px){
+      .rsvpActions{ flex-direction: column; }
+      .rsvpActions .btn{ width:100%; }
+    }
+
+    .subtleNote{
+      margin-top:10px;
+      font-size:12px;
+      color: rgba(74,69,64,.72);
+      line-height:1.55;
+    }
+    .notice{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px solid rgba(176,141,87,.18);
+      background: rgba(255,255,255,.60);
+      color: rgba(74,69,64,.86);
+      font-size:12px;
+      line-height:1.55;
+      display:none;
+    }
+    .notice.show{ display:block; }
+
+    .ambientTag{
+      margin-top:14px;
+      font-size:11px;
+      letter-spacing:.26em;
+      text-transform:uppercase;
+      color: rgba(74,69,64,.62);
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      user-select:none;
+    }
+    .ambientTag .dot{
+      width:6px;height:6px;border-radius:999px;
+      background: rgba(176,141,87,.75);
+      box-shadow: 0 0 0 8px rgba(176,141,87,.08);
+    }
+
+    /* Menu */
+    .menuTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .menuHeading{
+      margin:0;
+      font-family:"Cormorant Garamond", serif;
+      font-weight:600;
+      font-size:34px;
+      letter-spacing:.02em;
+    }
+    .menuHint{
+      margin:0;
+      color: rgba(74,69,64,.82);
+      font-size:13px;
+      line-height:1.55;
+      max-width:60ch;
+    }
+
+    .tabs{
+      display:flex;
+      gap:8px;
+      padding:6px;
+      border-radius:999px;
+      border:1px solid rgba(176,141,87,.18);
+      background: rgba(255,255,255,.58);
+      width: fit-content;
+    }
+    .tab{
+      border:1px solid transparent;
+      background: transparent;
+      height:38px;
+      padding:0 14px;
+      border-radius:999px;
+      cursor:pointer;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-size:11px;
+      color: rgba(74,69,64,.82);
+      transition: background .12s ease, border-color .12s ease, transform .12s ease;
+    }
+    .tab:hover{ transform: translateY(-1px); }
+    .tab[aria-selected="true"]{
+      border-color: rgba(176,141,87,.45);
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(215,193,154,.40));
+      color: rgba(20,18,16,.92);
+    }
+
+    .menuList{
+      border:1px solid rgba(176,141,87,.18);
+      background: rgba(255,255,255,.64);
+      border-radius:20px;
+      padding:14px 14px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .courseBlock{
+      padding:16px 0 8px;
+    }
+    .courseBlock:first-child{ padding-top:0; }
+
+    .courseHead{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .courseDot{
+      width:8px;height:8px;border-radius:999px;
+      background: rgba(176,141,87,.85);
+      box-shadow: 0 0 0 10px rgba(176,141,87,.08);
+      flex:0 0 auto;
+    }
+    .courseHead .name{
+      font-size:12px;
+      letter-spacing:.30em;
+      text-transform:uppercase;
+      color: rgba(176,141,87,.92);
+      font-weight:500;
+    }
+
+    .dishCard{
+      border:1px solid rgba(231,223,213,.92);
+      background: rgba(255,255,255,.62);
+      border-radius:18px;
+      padding:14px 14px;
+      margin-top:10px;
+      transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease, background .14s ease;
+    }
+    .dishCard:hover{
+      transform: translateY(-2px);
+      border-color: rgba(176,141,87,.22);
+      box-shadow:
+        0 18px 40px rgba(20,18,16,.10),
+        0 0 0 4px rgba(176,141,87,.06);
+      background: rgba(255,255,255,.72);
+    }
+    .dishTop{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .dishName{
+      margin:0;
+      font-family:"Cormorant Garamond", serif;
+      font-size:22px;
+      font-weight:600;
+      letter-spacing:.01em;
+      color: rgba(20,18,16,.96);
+      line-height:1.15;
+    }
+    .dishDesc{
+      margin:6px 0 0;
+      color: rgba(74,69,64,.86);
+      line-height:1.6;
+      font-size:14px;
+    }
+    .dishSub{
+      margin:8px 0 0;
+      color: rgba(74,69,64,.80);
+      line-height:1.55;
+      font-size:12px;
+    }
+    .dishSub .label{
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-size:11px;
+      color: rgba(74,69,64,.68);
+      margin-right:6px;
+    }
+
+    .pairing{
+      margin-top:8px;
+      font-size:12px;
+      color: rgba(74,69,64,.80);
+      line-height:1.55;
+    }
+    .pairing .label{
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-size:11px;
+      color: rgba(176,141,87,.88);
+      margin-right:6px;
+    }
+
+    .bevCard{
+      border:1px solid rgba(231,223,213,.92);
+      background: rgba(255,255,255,.62);
+      border-radius:18px;
+      padding:12px 12px;
+      margin-top:10px;
+      transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease, background .14s ease;
+    }
+    .bevCard:hover{
+      transform: translateY(-2px);
+      border-color: rgba(176,141,87,.22);
+      box-shadow:
+        0 18px 40px rgba(20,18,16,.10),
+        0 0 0 4px rgba(176,141,87,.06);
+      background: rgba(255,255,255,.72);
+    }
+    .bevLine{
+      display:flex;
+      justify-content:space-between;
+      align-items:baseline;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .bevTitle{
+      margin:0;
+      font-weight:500;
+      color: rgba(20,18,16,.92);
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
+    .bevType{
+      font-size:11px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(231,223,213,.9);
+      color: rgba(74,69,64,.72);
+      background: rgba(255,255,255,.6);
+      white-space:nowrap;
+    }
+    .bevDesc{
+      margin:8px 0 0;
+      color: rgba(74,69,64,.82);
+      font-size:13px;
+      line-height:1.55;
+    }
+    .bevMeta{
+      margin-top:8px;
+      font-size:12px;
+      color: rgba(74,69,64,.76);
+      line-height:1.55;
+    }
+
+    /* Chef note reveal */
+    .chefNote{
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px solid rgba(176,141,87,.16);
+      background: rgba(255,255,255,.60);
+      color: rgba(74,69,64,.86);
+      font-size:12px;
+      line-height:1.55;
+      opacity:0;
+      transform: translateY(6px);
+      transition: opacity .35s ease, transform .35s ease;
+      display:none;
+    }
+    .chefNote.show{
+      display:block;
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* Wax seal overlay (PIN) */
+    .sealOverlay{
+      position:absolute;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background: radial-gradient(800px 500px at 50% 40%, rgba(255,255,255,.65), rgba(255,255,255,.08));
+      pointer-events:none;
+      z-index:20;
+    }
+    .sealOverlay.show{ display:flex; }
+    .seal{
+      width:150px;height:150px;border-radius:999px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(0,0,0,.12), transparent 60%),
+        linear-gradient(145deg, rgba(176,141,87,.95), rgba(215,193,154,.70));
+      border:1px solid rgba(176,141,87,.35);
+      box-shadow: 0 30px 70px rgba(20,18,16,.22);
+      display:grid; place-items:center;
+      transform: scale(.88);
+      opacity:0;
+      animation: sealIn .55s ease forwards;
+      position:relative;
+      overflow:hidden;
+    }
+    .seal::before{
+      content:"";
+      position:absolute; inset:-40px;
+      background: conic-gradient(from 180deg, rgba(255,255,255,.00), rgba(255,255,255,.22), rgba(255,255,255,.00));
+      animation: shimmer 1.0s ease infinite;
+      opacity:.55;
+    }
+    .sealMark{
+      position:relative;
+      font-family:"Cormorant Garamond", serif;
+      font-weight:600;
+      letter-spacing:.12em;
+      font-size:42px;
+      color: rgba(20,18,16,.85);
+      text-shadow: 0 2px 0 rgba(255,255,255,.25);
+    }
+    @keyframes sealIn{
+      0%{ transform: translateY(10px) scale(.80); opacity:0; filter: blur(1px); }
+      60%{ transform: translateY(0px) scale(1.00); opacity:1; filter: blur(0); }
+      100%{ transform: translateY(0px) scale(.98); opacity:1; }
+    }
+    @keyframes shimmer{
+      0%{ transform: rotate(0deg); }
+      100%{ transform: rotate(360deg); }
+    }
+
+    /* Modal */
+    .modalOverlay{
+      position:fixed;
+      inset:0;
+      background: rgba(20,18,16,.45);
+      backdrop-filter: blur(8px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:1000;
+    }
+    .modalOverlay.show{ display:flex; }
+    .modal{
+      width:min(680px, 100%);
+      border-radius:22px;
+      border:1px solid rgba(176,141,87,.22);
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 26px 80px rgba(20,18,16,.28);
+      overflow:hidden;
+    }
+    .modalTop{
+      padding:16px 18px;
+      border-bottom:1px solid rgba(231,223,213,.9);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .modalTitle{
+      margin:0;
+      font-size:12px;
+      letter-spacing:.30em;
+      text-transform:uppercase;
+      color: rgba(176,141,87,.92);
+    }
+    .modalBody{
+      padding:16px 18px 6px;
+      color: rgba(74,69,64,.90);
+      font-size:14px;
+      line-height:1.7;
+    }
+    .modalActions{
+      padding:12px 18px 18px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .kbdHint{
+      margin:10px 0 0;
+      font-size:12px;
+      color: rgba(74,69,64,.72);
+    }
+    .monoBox{
+      margin-top:10px;
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid rgba(231,223,213,.9);
+      background: rgba(255,255,255,.65);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size:12px;
+      line-height:1.5;
+      color: rgba(20,18,16,.88);
+      white-space:pre-wrap;
+    }
+
+    /* Print: make it look like a real menu card */
+    .printOnly{ display:none; }
+    @media print{
+      body{ background:#fff; }
+      body::before{ display:none; }
+      .wrap{ padding:0; }
+      .card{
+        width:100%;
+        box-shadow:none;
+        border:none;
+        border-radius:0;
+        background:#fff;
+      }
+      .card::after{ display:none; }
+      .topline{ display:none; }
+      .brand, .divider, .foot, .actions, .rsvpBox, .notice, .crumbs{ display:none !important; }
+      .screen{ display:none !important; }
+      #screen-menu{ display:block !important; }
+      #screen-menu .modeHeader{ display:none; }
+      #screen-menu .actions{ display:none !important; }
+      .tabs{ display:none !important; }
+      .chefNote{ display:none !important; }
+      .dishCard, .bevCard{ break-inside: avoid; page-break-inside: avoid; }
+
+      .printOnly{ display:block; }
+      .printHeader{
+        text-align:center;
+        padding:18px 0 10px;
+      }
+      .printHeader h1{
+        margin:0;
+        font-family:"Cormorant Garamond", serif;
+        font-weight:600;
+        font-size:34px;
+        letter-spacing:.02em;
+        color:#111;
+      }
+      .printHeader p{
+        margin:8px 0 0;
+        font-size:11px;
+        letter-spacing:.26em;
+        text-transform:uppercase;
+        color:#555;
+      }
+      .printFooter{
+        text-align:center;
+        padding:16px 0 6px;
+        font-size:11px;
+        letter-spacing:.22em;
+        text-transform:uppercase;
+        color:#666;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .revealOverlay{ transition:none; }
+      .seal::before{ animation:none; }
+      .screen{ animation:none; }
+      .dotPulse{ animation:none; }
+      .btn, .dishCard, .bevCard{ transition:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card" role="application" aria-label="Private dinner invitation">
+      <div class="topline"></div>
+      <div class="revealOverlay" id="revealOverlay" aria-hidden="true"></div>
+
+      <div class="inner">
+        <div class="brand">
+          <div class="monogram" aria-hidden="true"><span>K</span></div>
+
+          <div class="meta">
+            <div class="tag">Private Invitation</div>
+            <div class="city">Geneva - Switzerland</div>
+
+            <div class="crumbs" aria-label="Progress">
+              <span id="crumb-access" class="crumb active">Access</span>
+              <span id="crumb-welcome" class="crumb">Welcome</span>
+              <span id="crumb-invite" class="crumb">Invitation</span>
+              <span id="crumb-menu" class="crumb">Menu</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen 1: Password -->
+        <section id="screen-pin" class="screen active" aria-labelledby="t1" style="position:relative;">
+          <div class="sealOverlay" id="sealOverlay" aria-hidden="true">
+            <div class="seal">
+              <div class="sealMark">K</div>
+            </div>
+          </div>
+
+          <div class="modeHeader">
+            <div class="kicker">Access</div>
+            <div class="rule"></div>
+          </div>
+
+          <h1 id="t1" class="title">Khanh's Farewell Dinner</h1>
+          <p class="subtitle">Please enter your password. Each guest has a personal 4-digit code.</p>
+
+          <div class="pinBlock">
+            <div class="pinLabel">Please enter your password</div>
+
+            <div class="pinRow" aria-label="4 digit code">
+              <label class="sr" for="d1">Digit 1</label>
+              <input id="d1" class="digit" inputmode="numeric" maxlength="1" autocomplete="one-time-code" />
+              <label class="sr" for="d2">Digit 2</label>
+              <input id="d2" class="digit" inputmode="numeric" maxlength="1" />
+              <label class="sr" for="d3">Digit 3</label>
+              <input id="d3" class="digit" inputmode="numeric" maxlength="1" />
+              <label class="sr" for="d4">Digit 4</label>
+              <input id="d4" class="digit" inputmode="numeric" maxlength="1" />
+
+              <button id="enterBtn" class="btn primary" type="button">Enter</button>
+            </div>
+
+            <div style="margin-top:10px;">
+              <button class="linkish" id="forgotCodeBtn" type="button">I can't find my code</button>
+            </div>
+
+            <p class="hint">Tip: you can paste all 4 digits at once.</p>
+            <div id="err" class="error" role="alert">That code does not match our guest list. Try again.</div>
+          </div>
+
+          <div class="divider" aria-hidden="true"><span>Maison</span></div>
+          <p class="foot">If your code fails repeatedly, it is probably a typo.</p>
+        </section>
+
+        <!-- Screen 2: Buffer / Welcome -->
+        <section id="screen-welcome" class="screen" aria-labelledby="tWelcome">
+          <div class="modeHeader">
+            <div class="kicker">Welcome</div>
+            <div class="rule"></div>
+          </div>
+
+          <h2 id="tWelcome" class="sr">Welcome</h2>
+
+          <div class="welcomeBox">
+            <p class="welcomeName" id="welcomeName">Welcome</p>
+            <div class="welcomeLine"></div>
+            <p class="welcomeSub" id="welcomeSub">
+              Your invitation is being prepared - polished eating utensils, nice ambiences, all that jazz.
+            </p>
+
+            <div class="spark" aria-hidden="true">
+              <span class="dotPulse"></span><span class="dotPulse"></span><span class="dotPulse"></span>
+              <span>opening</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn ghost" id="welcomeSkipBtn" type="button">Skip</button>
+            <button class="btn ghost" id="welcomeBackBtn" type="button">Back</button>
+          </div>
+        </section>
+
+        <!-- Screen 3: Invitation -->
+        <section id="screen-invite" class="screen" aria-labelledby="t2">
+          <div class="modeHeader">
+            <div class="kicker">Invitation</div>
+            <div class="rule"></div>
+          </div>
+
+          <h2 id="t2" class="sr">Invitation</h2>
+
+          <div class="panel">
+            <div class="hello" id="helloText">Hello, you are invited.</div>
+            <p class="lede" id="ledeText">
+              You are invited to my last feast in Geneva before my next chapter begins.
+            </p>
+
+            <div class="noteCard" aria-label="Personal note">
+              <div class="label">A note for you</div>
+              <p id="noteText">-</p>
+            </div>
+
+            <div class="detailRow">
+              <div class="detail">
+                <div class="ico" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M7 3v3M17 3v3" stroke="rgba(176,141,87,.95)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M4 8h16" stroke="rgba(176,141,87,.55)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M6 6h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" stroke="rgba(176,141,87,.45)" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div>
+                  <b>Day</b>
+                  <span id="dayText">Saturday, 07 February 2026</span>
+                </div>
+              </div>
+
+              <div class="detail">
+                <div class="ico" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 8v5l3 2" stroke="rgba(176,141,87,.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="rgba(176,141,87,.45)" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div>
+                  <b>Time</b>
+                  <span id="timeText">19:30</span>
+                </div>
+              </div>
+
+              <div class="detail">
+                <div class="ico" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z" stroke="rgba(176,141,87,.45)" stroke-width="2"/>
+                    <path d="M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" stroke="rgba(176,141,87,.95)" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div>
+                  <b>Address</b>
+                  <a id="addrLink" class="addrLink"
+                     href="https://maps.app.goo.gl/weqJ8JNKnRa8XB5K8"
+                     target="_blank" rel="noopener noreferrer">
+                    <span id="addrText">Av. de France 20-22, 1202 Genève</span>
+                    <small>Open in Google Maps</small>
+                  </a>
+                </div>
+              </div>
+
+              <div class="detail" aria-label="Countdown to event">
+                <div class="ico" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 8v5l3 2" stroke="rgba(176,141,87,.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="rgba(176,141,87,.45)" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div>
+                  <b>Countdown</b>
+                  <span id="countdownText" aria-live="polite">Calculating...</span>
+                  <small id="menuUnlockText" aria-live="polite">Menu opens on 07 Feb 2026</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="rsvpBox" aria-label="RSVP">
+              <p class="rsvpQ">RSVP</p>
+              <div class="rsvpRow">
+                <button class="btn primary" id="rsvpYesBtn" type="button">Yes, I'm coming</button>
+                <button class="btn danger" id="rsvpNoBtn" type="button">No, I can't</button>
+              </div>
+
+              <div id="rsvpResult" class="rsvpResult" role="status"></div>
+
+              <div class="rsvpActions" id="rsvpActions">
+                <a id="gcalLink" class="btn small primary" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+                  Add to Google Calendar
+                </a>
+
+                <button class="btn small ghost" id="calendarMoreBtn" type="button" style="display:none;">
+                  Calendar options
+                </button>
+
+                <button class="btn small ghost" id="rsvpChangeBtn" type="button" style="display:none;">
+                  Change RSVP
+                </button>
+              </div>
+
+              <div class="subtleNote">RSVP is stored on this device only (no server, no tracking).</div>
+            </div>
+
+            <div class="actions">
+              <button class="btn" id="toMenuBtn" type="button">Menu</button>
+              <button class="btn ghost" id="backToCodeBtn" type="button">Back to Code</button>
+            </div>
+
+            <div class="ambientTag" aria-label="Event tag">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="ambientText">Geneva - 19:30 - February 07, 2026</span>
+            </div>
+          </div>
+
+          <div class="divider" aria-hidden="true"><span>A bientot</span></div>
+        </section>
+
+        <!-- Screen 4: Menu -->
+        <section id="screen-menu" class="screen" aria-labelledby="tMenu">
+          <div class="modeHeader">
+            <div class="kicker">Menu</div>
+            <div class="rule"></div>
+          </div>
+
+          <h2 id="tMenu" class="sr">Menu</h2>
+
+          <div class="printOnly printHeader">
+            <h1 id="printTitle">Menu</h1>
+            <p id="printMeta">Khanh - Farewell Dinner - Geneva</p>
+          </div>
+
+          <div class="menuTop">
+            <div>
+              <h3 class="menuHeading">Menu</h3>
+              <p class="menuHint">Three courses. Quiet confidence.</p>
+            </div>
+
+            <div>
+              <div class="tabs" role="tablist" aria-label="Menu tabs">
+                <button id="tabFood" class="tab" role="tab" aria-selected="true" aria-controls="panelFood" type="button">Food</button>
+                <button id="tabBev" class="tab" role="tab" aria-selected="false" aria-controls="panelBev" type="button">Beverages</button>
+              </div>
+              <div class="actions" style="margin-top:10px; justify-content:flex-end;">
+                <button class="btn small" id="printMenuBtn" type="button">Print</button>
+                <button class="btn small ghost" id="menuBackBtn" type="button">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <main class="menuList">
+            <div id="panelFood" role="tabpanel" aria-labelledby="tabFood">
+              <div id="foodMenuRoot"></div>
+            </div>
+
+            <div id="panelBev" role="tabpanel" aria-labelledby="tabBev" style="display:none;">
+              <div id="bevMenuRoot"></div>
+            </div>
+          </main>
+
+          <div class="chefNote" id="chefNote">Kitchen note: Arrive ravenously hungry, leave with memories.</div>
+
+          <div class="divider" aria-hidden="true"><span>Bon appetit</span></div>
+          <p class="foot">If you have a serious allergy, message the host. Unfortunately, this interface is elegant, not clairvoyant.</p>
+
+          <div class="printOnly printFooter" id="printFooter">Geneva - February 07, 2026 - 19:30</div>
+        </section>
+
+        <!-- Modal -->
+        <div class="modalOverlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <div class="modal">
+            <div class="modalTop">
+              <h3 class="modalTitle" id="modalTitle">Details</h3>
+              <button class="btn small ghost" id="modalCloseBtn" type="button">Close</button>
+            </div>
+            <div class="modalBody" id="modalBody"></div>
+            <div class="modalActions" id="modalActions"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**********************
+     * ADMIN ACCESS
+     * Enter this 4-digit code on the lock screen to jump straight to Menu preview.
+     **********************/
+    const ADMIN_CODE = "9001";
+
+    /**********************
+     * Event + data
+     **********************/
+    // Geneva offset
+    const TZ_OFFSET = "+01:00";
+
+    const EVENT = {
+      title: "Khanh's Farewell Dinner",
+      dateStr: "2026-02-07",
+      timeStr: "19:30:00",
+      endTimeStr: "23:00:00",
+      dayLabel: "Saturday, 07 February 2026",
+      timeLabel: "19:30",
+      address: "Av. de France 20-22, 1202 Genève",
+      mapUrl: "https://maps.app.goo.gl/weqJ8JNKnRa8XB5K8",
+      details: "A farewell dinner in Geneva. Dress: whatever makes you look good. Bring a memory."
+    };
+
+    const MENU = {
+      unlockISO: `${EVENT.dateStr}T00:00:00${TZ_OFFSET}`,
+      unlockLabel: EVENT.dayLabel
+    };
+
+    const GUESTS = {
+      "1024": { name: "Mỹ Linh", note: "Thank you for showing up to my dinners. I'm happy we got to hang out. Don't be a stranger 🥹" },
+      "2197": { name: "Ainun", note: "Aku akan merindukanmu, temanku. See you in Vietnam or Indonesia one day 🫶" },
+      "3141": { name: "Andrew",  note: "I'm glad we got to hang out. If you're ever in Hanoi, drop me message." },
+      "8080": { name: "Hussein", note: "Habibi, we're definitely overdue a good dinner. Come to this evening, and I will be your devoted guest in Lebanon!" },
+      "7777": { name: "Sanjna",  note: "You've been here for me when noone else has. This memorable evening is how I intend to repay the debt." }
+    };
+
+    // Food: winter soup, fancy chicken, winter dessert
+    const FOOD_MENU = [
+      {
+        course: "Starter",
+        dish: "Butternut Squash Veloute",
+        desc: "brown butter, crisp sage, creme fraiche (optional)",
+        contains: ["dairy"]
+      },
+      {
+        course: "Main",
+        dish: "Chicken Supreme, Morel Jus",
+        desc: "celeriac puree, winter greens, roasted shallot",
+        contains: ["dairy"],
+        pairing: "Pairs well with Pinot Noir - or with the moral clarity of water."
+      },
+      {
+        course: "Dessert",
+        dish: "Warm Apple Tarte Tatin",
+        desc: "vanilla creme, caramel, flaky pastry",
+        contains: ["gluten", "egg", "dairy"]
+      }
+    ];
+
+    // Beverages: no filters, keep type tags
+    const BEV_MENU = [
+      { title: "Chasselas (white)", note: "mineral, pear, alpine herbs", alcohol: true,  contains: ["sulfites"] },
+      { title: "Pinot Noir (red)", note: "cherry, spice, velvet tannins", alcohol: true,  contains: ["sulfites"] },
+      { title: "Iced tea", note: "unapologetically Swiss", alcohol: false, contains: [] },
+      { title: "Water", note: "still or sparkling", alcohol: false, contains: [] }
+    ];
+
+    /**********************
+     * Derived times
+     **********************/
+    const EVENT_START_ISO = `${EVENT.dateStr}T${EVENT.timeStr}${TZ_OFFSET}`;
+    const EVENT_END_ISO   = `${EVENT.dateStr}T${EVENT.endTimeStr}${TZ_OFFSET}`;
+    const eventStart = new Date(EVENT_START_ISO);
+    const eventEnd   = new Date(EVENT_END_ISO);
+    const menuUnlock = new Date(MENU.unlockISO);
+
+    /**********************
+     * Storage
+     **********************/
+    const STORAGE_PREFIX = "kfd_v1_";
+    function storageKey(key){ return STORAGE_PREFIX + key; }
+    function rsvpKey(code){ return storageKey("rsvp_" + code); }
+
+    function loadRSVP(code){
+      try{
+        const raw = localStorage.getItem(rsvpKey(code));
+        return raw ? JSON.parse(raw) : null;
+      }catch(_){ return null; }
+    }
+    function saveRSVP(code, value){
+      try{
+        localStorage.setItem(rsvpKey(code), JSON.stringify({ value, at: new Date().toISOString() }));
+      }catch(_){}
+    }
+    function clearRSVP(code){
+      try{ localStorage.removeItem(rsvpKey(code)); }catch(_){}
+    }
+    function clearAllInvitationStorage(){
+      try{
+        const keys = [];
+        for(let i=0;i<localStorage.length;i++){
+          const k = localStorage.key(i);
+          if(k && k.startsWith(STORAGE_PREFIX)) keys.push(k);
+        }
+        keys.forEach(k => localStorage.removeItem(k));
+      }catch(_){}
+    }
+
+    /**********************
+     * Helpers
+     **********************/
+    function $(id){ return document.getElementById(id); }
+
+    function pad2(n){ return String(n).padStart(2, "0"); }
+    function formatCountdown(ms){
+      const total = Math.max(0, Math.floor(ms / 1000));
+      const days = Math.floor(total / 86400);
+      const hrs  = Math.floor((total % 86400) / 3600);
+      const mins = Math.floor((total % 3600) / 60);
+      const secs = total % 60;
+      if(days > 0) return `${days}d ${pad2(hrs)}h ${pad2(mins)}m ${pad2(secs)}s`;
+      return `${pad2(hrs)}h ${pad2(mins)}m ${pad2(secs)}s`;
+    }
+    function isSameLocalDate(a, b){
+      return a.getFullYear() === b.getFullYear() &&
+             a.getMonth() === b.getMonth() &&
+             a.getDate() === b.getDate();
+    }
+    async function copyToClipboard(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        return true;
+      }catch(_){
+        try{
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        }catch(__){
+          return false;
+        }
+      }
+    }
+
+    /**********************
+     * Elements
+     **********************/
+    const crumbAccess = $("crumb-access");
+    const crumbWelcome = $("crumb-welcome");
+    const crumbInvite = $("crumb-invite");
+    const crumbMenu = $("crumb-menu");
+
+    const err = $("err");
+    const enterBtn = $("enterBtn");
+    const forgotCodeBtn = $("forgotCodeBtn");
+
+    const welcomeName = $("welcomeName");
+    const welcomeSub = $("welcomeSub");
+    const welcomeSkipBtn = $("welcomeSkipBtn");
+    const welcomeBackBtn = $("welcomeBackBtn");
+
+    const helloText = $("helloText");
+    const noteText = $("noteText");
+    const ledeText = $("ledeText");
+
+    const dayText = $("dayText");
+    const timeText = $("timeText");
+    const addrText = $("addrText");
+    const addrLink = $("addrLink");
+    const countdownText = $("countdownText");
+    const menuUnlockText = $("menuUnlockText");
+
+    const rsvpYesBtn = $("rsvpYesBtn");
+    const rsvpNoBtn  = $("rsvpNoBtn");
+    const rsvpResult = $("rsvpResult");
+    const gcalLink   = $("gcalLink");
+    const calendarMoreBtn = $("calendarMoreBtn");
+    const rsvpChangeBtn = $("rsvpChangeBtn");
+    const rsvpActions = $("rsvpActions");
+
+    const toMenuBtn = $("toMenuBtn");
+    const backToCodeBtn = $("backToCodeBtn");
+
+    const ambientText = $("ambientText");
+
+    const tabFood = $("tabFood");
+    const tabBev  = $("tabBev");
+    const panelFood = $("panelFood");
+    const panelBev  = $("panelBev");
+    const foodMenuRoot = $("foodMenuRoot");
+    const bevMenuRoot  = $("bevMenuRoot");
+
+    const chefNote = $("chefNote");
+    const menuBackBtn = $("menuBackBtn");
+    const printMenuBtn = $("printMenuBtn");
+
+    const sealOverlay = $("sealOverlay");
+
+    const printTitle = $("printTitle");
+    const printMeta = $("printMeta");
+    const printFooter = $("printFooter");
+
+    const revealOverlay = $("revealOverlay");
+
+    // Digits
+    const digits = ["d1","d2","d3","d4"].map($);
+
+    // Modal
+    const modalOverlay = $("modalOverlay");
+    const modalTitle = $("modalTitle");
+    const modalBody = $("modalBody");
+    const modalActions = $("modalActions");
+    const modalCloseBtn = $("modalCloseBtn");
+
+    /**********************
+     * State
+     **********************/
+    let currentGuest = null; // {code, name, note, isAdmin}
+    let welcomeTimer = null;
+    let currentRSVP = null; // null | "yes" | "no"
+    let chefTimer = null;
+    let autoSubmitTimer = null;
+    let lastFocusedEl = null;
+
+    /**********************
+     * Populate invitation details
+     **********************/
+    dayText.textContent  = EVENT.dayLabel;
+    timeText.textContent = EVENT.timeLabel;
+    addrText.textContent = EVENT.address;
+    if(addrLink) addrLink.href = EVENT.mapUrl;
+
+    ambientText.textContent = `Geneva - ${EVENT.timeLabel} - February 07, 2026`;
+
+    printTitle.textContent = "Menu";
+    printMeta.textContent = "Khanh - Farewell Dinner - Geneva";
+    printFooter.textContent = `Geneva - February 07, 2026 - ${EVENT.timeLabel}`;
+
+    /**********************
+     * Crumbs
+     **********************/
+    function setCrumbs(active){
+      const map = { access: crumbAccess, welcome: crumbWelcome, invite: crumbInvite, menu: crumbMenu };
+      Object.values(map).forEach(el => el.classList.remove("active"));
+      (map[active] || map.access).classList.add("active");
+    }
+
+    function focusFirstForScreen(id){
+      const focusMap = {
+        "screen-pin": () => digits[0].focus(),
+        "screen-welcome": () => welcomeSkipBtn.focus(),
+        "screen-invite": () => rsvpYesBtn.focus(),
+        "screen-menu": () => tabFood.focus()
+      };
+      if(focusMap[id]) setTimeout(focusMap[id], 50);
+    }
+
+    // Screen switching with micro-reveal
+    function showScreen(id){
+      const reduceMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const applySwitch = () => {
+        ["screen-pin","screen-welcome","screen-invite","screen-menu"].forEach(s => $(s).classList.remove("active"));
+        $(id).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        if(id === "screen-pin") setCrumbs("access");
+        if(id === "screen-welcome") setCrumbs("welcome");
+        if(id === "screen-invite") setCrumbs("invite");
+        if(id === "screen-menu") setCrumbs("menu");
+
+        focusFirstForScreen(id);
+      };
+
+      if(!revealOverlay || reduceMotion){
+        applySwitch();
+        return;
+      }
+
+      revealOverlay.classList.add("show");
+      setTimeout(() => {
+        applySwitch();
+        requestAnimationFrame(() => revealOverlay.classList.remove("show"));
+      }, 170);
+    }
+
+    /**********************
+     * Modal system
+     **********************/
+    function closeModal(){
+      modalOverlay.classList.remove("show");
+      modalTitle.textContent = "";
+      modalBody.innerHTML = "";
+      modalActions.innerHTML = "";
+      if(lastFocusedEl && typeof lastFocusedEl.focus === "function"){
+        setTimeout(() => lastFocusedEl.focus(), 20);
+      }
+    }
+
+    function openModal(title, bodyHTML, actions = []){
+      lastFocusedEl = document.activeElement;
+
+      modalTitle.textContent = title;
+      modalBody.innerHTML = bodyHTML;
+      modalActions.innerHTML = "";
+
+      actions.forEach(a => {
+        if(a.href){
+          const link = document.createElement("a");
+          link.className = a.className || "btn";
+          link.textContent = a.label;
+          link.href = a.href;
+          link.target = a.target || "_blank";
+          link.rel = "noopener noreferrer";
+          modalActions.appendChild(link);
+        }else{
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = a.className || "btn";
+          btn.textContent = a.label;
+          btn.addEventListener("click", () => a.onClick && a.onClick());
+          modalActions.appendChild(btn);
+        }
+      });
+
+      if(actions.length === 0){
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn ghost";
+        btn.textContent = "Close";
+        btn.addEventListener("click", closeModal);
+        modalActions.appendChild(btn);
+      }
+
+      modalOverlay.classList.add("show");
+      setTimeout(() => modalCloseBtn.focus(), 30);
+    }
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", (e) => {
+      if(e.target === modalOverlay) closeModal();
+    });
+    window.addEventListener("keydown", (e) => {
+      if(e.key === "Escape" && modalOverlay.classList.contains("show")) closeModal();
+    });
+
+    /**********************
+     * Calendar helpers: Google + ICS
+     **********************/
+    function toGCalDate(d){
+      const iso = d.toISOString();
+      return iso.replace(/[-:]/g,"").replace(".000","");
+    }
+    function buildGoogleCalendarLink(){
+      const dates = `${toGCalDate(eventStart)}/${toGCalDate(eventEnd)}`;
+      return (
+        "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+        "&text=" + encodeURIComponent(EVENT.title) +
+        "&dates=" + encodeURIComponent(dates) +
+        "&details=" + encodeURIComponent(EVENT.details) +
+        "&location=" + encodeURIComponent(EVENT.address)
+      );
+    }
+    function escapeICS(s){
+      return String(s || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/\n/g, "\\n")
+        .replace(/,/g, "\\,")
+        .replace(/;/g, "\\;");
+    }
+    function buildICS(){
+      const dtStart = toGCalDate(eventStart) + "Z";
+      const dtEnd = toGCalDate(eventEnd) + "Z";
+      const uid = `kfd-${EVENT.dateStr}-${Math.random().toString(16).slice(2)}@local`;
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//KFD//Dinner Invite//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        `UID:${uid}`,
+        `DTSTAMP:${toGCalDate(new Date())}Z`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:${escapeICS(EVENT.title)}`,
+        `LOCATION:${escapeICS(EVENT.address)}`,
+        `DESCRIPTION:${escapeICS(EVENT.details)}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ];
+      return lines.join("\r\n");
+    }
+    function downloadICS(){
+      const ics = buildICS();
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "khanh-farewell-dinner.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+
+    /**********************
+     * Countdown + menu gating
+     **********************/
+    function updateCountdownUI(){
+      const now = new Date();
+
+      if(now >= eventStart){
+        countdownText.textContent = "We are live. Be charming.";
+      }else if(isSameLocalDate(now, eventStart)){
+        countdownText.textContent = `Tonight at ${EVENT.timeLabel}.`;
+      }else{
+        countdownText.textContent = `Dinner begins in ${formatCountdown(eventStart - now)}`;
+      }
+
+      if(now >= menuUnlock){
+        menuUnlockText.textContent = "Menu is open.";
+      }else{
+        menuUnlockText.textContent = `Menu opens in ${formatCountdown(menuUnlock - now)} (on ${MENU.unlockLabel})`;
+      }
+
+      refreshMenuGate();
+    }
+
+    function computeMenuGate(){
+      if(currentGuest && currentGuest.isAdmin){
+        return { allowed:true, reason:"", label:"Menu" };
+      }
+
+      const now = new Date();
+      const dateUnlocked = now >= menuUnlock;
+
+      if(currentRSVP === "no"){
+        return {
+          allowed:false,
+          reason: "Menu locked because your RSVP is No.",
+          label: "Menu locked (RSVP No)"
+        };
+      }
+      if(!dateUnlocked){
+        return {
+          allowed:false,
+          reason: `Menu locked until ${MENU.unlockLabel}.`,
+          label: "Menu (opens Feb 07)"
+        };
+      }
+      return { allowed:true, reason:"", label:"Menu" };
+    }
+
+    function refreshMenuGate(){
+      const gate = computeMenuGate();
+
+      toMenuBtn.disabled = !gate.allowed;
+      toMenuBtn.textContent = gate.label;
+
+      toMenuBtn.title = gate.allowed ? "View the menu" : gate.reason;
+    }
+
+    /**********************
+     * RSVP UI
+     **********************/
+    function resetRSVPUI(){
+      currentRSVP = null;
+
+      rsvpResult.className = "rsvpResult";
+      rsvpResult.textContent = "";
+      rsvpResult.classList.remove("show","ok","no");
+
+      gcalLink.style.display = "none";
+      calendarMoreBtn.style.display = "none";
+      rsvpChangeBtn.style.display = "none";
+
+      rsvpYesBtn.disabled = false;
+      rsvpNoBtn.disabled = false;
+
+      refreshMenuGate();
+    }
+
+    function renderRSVP(value, fromStorage=false){
+      currentRSVP = value;
+
+      rsvpResult.className = "rsvpResult show";
+      rsvpResult.classList.remove("ok","no");
+
+      gcalLink.style.display = "none";
+      calendarMoreBtn.style.display = "none";
+      rsvpChangeBtn.style.display = "inline-flex";
+
+      if(value === "yes"){
+        rsvpResult.classList.add("ok");
+        rsvpResult.textContent = fromStorage
+          ? "You previously RSVP'd YES on this device. Excellent. Your chair is emotionally reserved."
+          : "YES received. Your chair is emotionally reserved.";
+
+        gcalLink.href = buildGoogleCalendarLink();
+        gcalLink.style.display = "inline-flex";
+        calendarMoreBtn.style.display = "inline-flex";
+
+        setTimeout(() => {
+          gcalLink.focus({ preventScroll:true });
+        }, 120);
+      }
+
+      if(value === "no"){
+        rsvpResult.classList.add("no");
+        rsvpResult.textContent = fromStorage
+          ? "You previously RSVP'd NO on this device. Most unfortunate (but respectable)."
+          : "NO received. Tragic (but respectable). We will eat in your honor.";
+
+      }
+
+      rsvpYesBtn.disabled = true;
+      rsvpNoBtn.disabled = true;
+
+      refreshMenuGate();
+    }
+
+    /**********************
+     * Menu renderers
+     **********************/
+    function renderFoodMenu(){
+      const order = ["Starter", "Main", "Dessert"];
+      const labels = { Starter:"Starter", Main:"Main", Dessert:"Dessert" };
+
+      const blocks = [];
+      order.forEach(courseName => {
+        const items = FOOD_MENU.filter(x => x.course === courseName);
+        if(!items.length) return;
+
+        let inner = "";
+        items.forEach(d => {
+          const allergensText = (d.contains && d.contains.length) ? d.contains.join(", ") : "-";
+          inner += `
+            <div class="dishCard">
+              <div class="dishTop">
+                <p class="dishName">${d.dish}</p>
+              </div>
+              <p class="dishDesc">${d.desc}</p>
+              ${d.pairing ? `<div class="pairing"><span class="label">Pairing</span>${d.pairing}</div>` : ""}
+              <p class="dishSub"><span class="label">Allergens</span>${allergensText}</p>
+            </div>
+          `;
+        });
+
+        blocks.push(`
+          <div class="courseBlock">
+            <div class="courseHead">
+              <span class="courseDot" aria-hidden="true"></span>
+              <div class="name">${labels[courseName]}</div>
+            </div>
+            ${inner}
+          </div>
+        `);
+      });
+
+      foodMenuRoot.innerHTML = blocks.join("");
+    }
+
+    function renderBevMenu(){
+      const sorted = [...BEV_MENU].sort((a,b) => (b.alcohol === true) - (a.alcohol === true));
+      const cards = [];
+
+      sorted.forEach(b => {
+        const metaBits = [];
+        if(b.contains && b.contains.length) metaBits.push("Contains: " + b.contains.join(", "));
+        const typeLabel = b.alcohol ? "Alcoholic" : "Non-alcoholic";
+
+        cards.push(`
+          <div class="bevCard">
+            <div class="bevLine">
+              <p class="bevTitle">${b.title}</p>
+              <span class="bevType">${typeLabel}</span>
+            </div>
+            <p class="bevDesc">${b.note}</p>
+            ${metaBits.length ? `<div class="bevMeta">${metaBits.join(" - ")}</div>` : ""}
+          </div>
+        `);
+      });
+
+      bevMenuRoot.innerHTML = `
+        <div class="courseBlock" style="padding-top:0;">
+          <div class="courseHead">
+            <span class="courseDot" aria-hidden="true"></span>
+            <div class="name">Beverages</div>
+          </div>
+          ${cards.join("")}
+        </div>
+      `;
+    }
+
+    function renderAllMenus(){
+      const foodSelected = tabFood.getAttribute("aria-selected") === "true";
+      if(foodSelected) renderFoodMenu();
+      else renderBevMenu();
+    }
+
+    /**********************
+     * Tabs
+     **********************/
+    function selectTab(which){
+      const isFood = which === "food";
+      tabFood.setAttribute("aria-selected", String(isFood));
+      tabBev.setAttribute("aria-selected", String(!isFood));
+      panelFood.style.display = isFood ? "block" : "none";
+      panelBev.style.display  = isFood ? "none" : "block";
+      renderAllMenus();
+    }
+
+    tabFood.addEventListener("click", () => selectTab("food"));
+    tabBev.addEventListener("click",  () => selectTab("bev"));
+
+    /**********************
+     * PIN behavior (auto-submit on 4 digits)
+     **********************/
+    function getCode(){
+      return digits.map(d => (d.value || "").replace(/\D/g,"")).join("");
+    }
+    function clearCodeInputs(){
+      digits.forEach(d => d.value = "");
+      digits[0].focus();
+    }
+    function showError(show){
+      err.classList.toggle("show", !!show);
+    }
+
+    function scheduleAutoSubmit(){
+      if(autoSubmitTimer) clearTimeout(autoSubmitTimer);
+      autoSubmitTimer = setTimeout(() => {
+        const code = getCode();
+        if(code.length === 4) tryEnter();
+      }, 120);
+    }
+
+    function flashSeal(){
+      sealOverlay.classList.add("show");
+      setTimeout(() => sealOverlay.classList.remove("show"), 650);
+    }
+
+    function goWelcome(guest){
+      currentGuest = guest;
+      showError(false);
+
+      welcomeName.textContent = guest.isAdmin ? "Welcome Khanh" : `Welcome ${guest.name}`;
+      welcomeSub.textContent = "Your invitation is being prepared - polished eating utensils, nice ambiences, all that jazz.";
+
+      showScreen("screen-welcome");
+
+      if(welcomeTimer) clearTimeout(welcomeTimer);
+
+      // 3 seconds buffer
+      welcomeTimer = setTimeout(() => {
+        if(currentGuest && currentGuest.isAdmin){
+          goMenu(true);
+        }else{
+          goInvite();
+        }
+      }, 3000);
+    }
+
+    function goInvite(){
+      if(!currentGuest) return;
+
+      helloText.textContent = `Hello ${currentGuest.name}, you are invited to my farewell dinner.`;
+      noteText.textContent  = currentGuest.note;
+
+      const saved = loadRSVP(currentGuest.code);
+      if(saved && saved.value){
+        renderRSVP(saved.value, true);
+      }else{
+        resetRSVPUI();
+      }
+
+      showScreen("screen-invite");
+      updateCountdownUI();
+    }
+
+    function goMenu(isAdminJump=false){
+      showScreen("screen-menu");
+      selectTab("food");
+
+      chefNote.classList.remove("show");
+      if(chefTimer) clearTimeout(chefTimer);
+      chefTimer = setTimeout(() => chefNote.classList.add("show"), 2000);
+
+      renderAllMenus();
+    }
+
+    function tryEnter(){
+      const code = getCode();
+      if(code.length !== 4){ showError(true); return; }
+
+      if(code === ADMIN_CODE){
+        flashSeal();
+        const guest = { code, name: "Khanh", note: "Admin access - menu preview.", isAdmin: true };
+        setTimeout(() => goWelcome(guest), 220);
+        return;
+      }
+
+      const data = GUESTS[code];
+      if(!data){ showError(true); return; }
+
+      flashSeal();
+      const guest = { code, name: data.name, note: data.note || "I'm very glad you're here.", isAdmin: false };
+      setTimeout(() => goWelcome(guest), 220);
+    }
+
+    digits.forEach((input, idx) => {
+      input.addEventListener("input", () => {
+        const v = (input.value || "").replace(/\D/g,"");
+        input.value = v.slice(0,1);
+        showError(false);
+
+        if(input.value && idx < digits.length - 1) digits[idx+1].focus();
+        scheduleAutoSubmit();
+      });
+
+      input.addEventListener("keydown", (e) => {
+        if(e.key === "Backspace" && !input.value && idx > 0) digits[idx-1].focus();
+        if(e.key === "Enter") tryEnter();
+      });
+
+      input.addEventListener("paste", (e) => {
+        const text = (e.clipboardData || window.clipboardData).getData("text");
+        const nums = (text || "").replace(/\D/g,"").slice(0,4);
+        if(nums.length === 4){
+          e.preventDefault();
+          nums.split("").forEach((n, i) => digits[i].value = n);
+          digits[3].focus();
+          tryEnter();
+        }
+      });
+
+      input.addEventListener("beforeinput", (e) => {
+        if(e.data && /\D/.test(e.data)) e.preventDefault();
+      });
+    });
+
+    enterBtn.addEventListener("click", tryEnter);
+
+    /**********************
+     * Welcome controls
+     **********************/
+    welcomeSkipBtn.addEventListener("click", () => {
+      if(welcomeTimer) clearTimeout(welcomeTimer);
+      if(currentGuest && currentGuest.isAdmin) goMenu(true);
+      else goInvite();
+    });
+
+    welcomeBackBtn.addEventListener("click", () => {
+      if(welcomeTimer) clearTimeout(welcomeTimer);
+      currentGuest = null;
+      showScreen("screen-pin");
+      clearCodeInputs();
+      showError(false);
+    });
+
+    /**********************
+     * Invitation controls
+     **********************/
+    rsvpYesBtn.addEventListener("click", () => {
+      if(!currentGuest) return;
+      saveRSVP(currentGuest.code, "yes");
+      renderRSVP("yes");
+    });
+
+    rsvpNoBtn.addEventListener("click", () => {
+      if(!currentGuest) return;
+      saveRSVP(currentGuest.code, "no");
+      renderRSVP("no");
+    });
+
+    rsvpChangeBtn.addEventListener("click", async () => {
+      if(!currentGuest) return;
+      clearRSVP(currentGuest.code);
+
+      rsvpResult.className = "rsvpResult show";
+      rsvpResult.classList.remove("ok","no");
+      rsvpResult.textContent = "RSVP cleared. You are once again a free agent.";
+
+      gcalLink.style.display = "none";
+      calendarMoreBtn.style.display = "none";
+      rsvpChangeBtn.style.display = "none";
+
+      rsvpYesBtn.disabled = false;
+      rsvpNoBtn.disabled = false;
+
+      currentRSVP = null;
+      refreshMenuGate();
+
+    });
+
+    backToCodeBtn.addEventListener("click", () => {
+      currentGuest = null;
+      showScreen("screen-pin");
+      clearCodeInputs();
+      showError(false);
+    });
+
+    toMenuBtn.addEventListener("click", () => {
+      refreshMenuGate();
+      if(toMenuBtn.disabled) return;
+      goMenu(false);
+    });
+
+    /**********************
+     * Calendar options modal
+     **********************/
+    calendarMoreBtn.addEventListener("click", async () => {
+      const detailsText =
+        `${EVENT.title}\n${EVENT.dayLabel} - ${EVENT.timeLabel}\n${EVENT.address}\n\n${EVENT.details}`;
+
+      openModal(
+        "Calendar",
+        `<div>Pick your preferred method.</div>
+         <div class="monoBox">${detailsText.replace(/\n/g,"<br>")}</div>
+         <div class="kbdHint">Tip: you can also print the menu.</div>`,
+        [
+          { label: "Open Google Calendar", className: "btn primary", href: buildGoogleCalendarLink(), target: "_blank" },
+          { label: "Download ICS", className: "btn", onClick: () => downloadICS() },
+          { label: "Copy details", className: "btn ghost", onClick: async () => { await copyToClipboard(detailsText); closeModal(); } },
+          { label: "Close", className: "btn ghost", onClick: closeModal }
+        ]
+      );
+    });
+
+    /**********************
+     * Forgot code modal
+     **********************/
+    forgotCodeBtn.addEventListener("click", async () => {
+      const msg = "Hey Khanh - I can't find my invitation code. Can you resend it?";
+
+      openModal(
+        "Code Help",
+        `<div>Message me and ask for your 4-digit code!</div>
+         <div class="monoBox">${msg}</div>`,
+        [
+          { label: "Copy message", className: "btn primary", onClick: async () => { await copyToClipboard(msg); closeModal(); } },
+          { label: "Close", className: "btn ghost", onClick: closeModal }
+        ]
+      );
+    });
+
+    /**********************
+     * Menu controls
+     **********************/
+    menuBackBtn.addEventListener("click", () => {
+      if(chefTimer) clearTimeout(chefTimer);
+
+      if(currentGuest && currentGuest.isAdmin){
+        currentGuest = null;
+        showScreen("screen-pin");
+        clearCodeInputs();
+        showError(false);
+      }else{
+        showScreen("screen-invite");
+        updateCountdownUI();
+      }
+    });
+
+    printMenuBtn.addEventListener("click", () => window.print());
+
+    /**********************
+     * Dev shortcut: reset local storage keys
+     * Ctrl + Shift + D
+     **********************/
+    window.addEventListener("keydown", (e) => {
+      const isReset = e.ctrlKey && e.shiftKey && (e.key === "D" || e.key === "d");
+      if(!isReset) return;
+
+      const ok = confirm("Reset invitation data on this device? (RSVP and progress will clear)");
+      if(!ok) return;
+
+      clearAllInvitationStorage();
+      location.reload();
+    });
+
+    /**********************
+     * Initialize
+     **********************/
+    setCrumbs("access");
+    digits[0].focus();
+
+    selectTab("food");
+    renderAllMenus();
+
+    updateCountdownUI();
+    setInterval(updateCountdownUI, 1000);
+
+    refreshMenuGate();
+  </script>
+</body>
+</html>
